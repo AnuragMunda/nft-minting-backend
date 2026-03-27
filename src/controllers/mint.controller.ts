@@ -4,13 +4,14 @@ import { mintBasicNFT } from "../utils/web3.js";
 import { BadRequestError } from "../utils/apiError.js";
 import ApiResponse from "../utils/apiResponse.js";
 import { ApiMessages } from "../constants/apiMessages.js";
+import { isAddress } from "ethers";
 
 export const mintController = asyncHandler(
   async (req: Request, res: Response) => {
     const { walletAddress } = req.body;
     const demoUri = "ipfs://QmYourHash123/1.json";
 
-    if (!walletAddress) throw BadRequestError();
+    if (!walletAddress || !isAddress(walletAddress)) throw BadRequestError();
 
     const { hash, tokenId } = await mintBasicNFT(walletAddress, demoUri);
 
